@@ -9,3 +9,11 @@ bucket_name = "artelo-demo"
 [vars]
 PUBLIC_BASE_URL = "https://pub-90f01d310f5442db871a6d50fd15aaef.r2.dev"
 # ARTELO_API_KEY is a secret. Local: worker/.dev.vars. Prod: `wrangler secret put ARTELO_API_KEY`.
+
+# Serve the built Vite frontend (repo-root ../dist) from this same Worker, so the
+# editor and the /api routes share one origin (no CORS, /api works in prod as in
+# dev). Build the frontend first (`npm run build`), then `wrangler deploy`.
+[assets]
+directory = "../dist"
+not_found_handling = "single-page-application"  # SPA fallback to index.html
+run_worker_first = [ "/api/*" ]                 # only /api/* invokes the Worker; the rest is static

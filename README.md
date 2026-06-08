@@ -30,15 +30,53 @@ reaches the browser.
 
 ## Run (two terminals)
 
+The Worker also serves the built frontend in production (see Deploy), so its
+`[assets]` config makes `wrangler dev` expect a `dist/` directory. Build it once:
+
+```bash
+npm run build      # creates dist/ — only needed once for local dev
+```
+
+Then, in two terminals:
+
 - Worker: `cd worker && npm run dev`   # wrangler dev --remote → :8787
 - Editor: `npm run dev`                 # Vite → :5173 (proxies /api → :8787)
 
-Open http://localhost:5173, pick a size, design, and click **Order print**.
+Open http://localhost:5173 — Vite serves the live, hot-reloading editor; the
+built copy the Worker holds is only there to satisfy its assets binding. Pick a
+size, design, and click **Order print**.
 
 > The Worker runs with `--remote` so uploads land in the real R2 bucket and
 > Artelo can fetch the public image URL.
 
-## Deploy (optional)
+## Deploy to Cloudflare (one Worker serves the editor + API)
 
-- `cd worker && wrangler secret put ARTELO_API_KEY && npm run deploy`
-- Set `VITE_API_BASE=<deployed-worker-url>/api`, then `npm run build`.
+A single Worker hosts the built SPA *and* runs the `/api/*` routes, so the editor
+and the API share one origin — no CORS, and `/api` works in production exactly as
+in dev. Static asset loads are free; only `/api/*` counts as Worker invocations.
+
+```bash
+npm run build                              # → dist/  (leave VITE_API_BASE as /api)
+cd worker
+npx wrangler secret put ARTELO_API_KEY     # once; stored encrypted in Cloudflare
+npx wrangler deploy                        # uploads the Worker + dist/ + the R2 binding
+```
+
+The editor and `/api/*` are then served at
+`https://artelo-order-proxy.<your-subdomain>.workers.dev`. Redeploy with
+`npm run build && (cd worker && npx wrangler deploy)`.
+
+The unified routing lives in `worker/wrangler.toml`:
+
+```toml
+[assets]
+directory = "../dist"
+not_found_handling = "single-page-application"  # SPA fallback to index.html
+run_worker_first = [ "/api/*" ]                 # only /api/* invokes the Worker
+```
+
+Notes:
+- Add your deployed domain in the Polotno cabinet — the Polotno key is
+  domain-restricted, or the editor's API-backed panels won't load.
+- R2 / `PUBLIC_BASE_URL` are unchanged: uploads still land in `artelo-demo` and
+  Artelo fetches the image from `pub-…r2.dev`.
