@@ -10,6 +10,7 @@ import '@blueprintjs/core/lib/css/blueprint.css';
 import { createStore } from 'polotno/model/store';
 
 import { ArteloSizeSection } from './artelo/SizeSection';
+import { OrderButton } from './order/OrderButton';
 import {
   applyProduct,
   getProductById,
@@ -46,6 +47,16 @@ export const Editor = () => {
         <SidePanel store={store} sections={sections} />
       </SidePanelWrap>
       <WorkspaceWrap>
+        <div
+          style={{
+            padding: '8px 12px',
+            borderBottom: '1px solid #e1e8ed',
+            display: 'flex',
+            justifyContent: 'flex-end',
+          }}
+        >
+          <OrderButton store={store} />
+        </div>
         <Toolbar store={store} downloadButtonEnabled />
         <Workspace store={store} />
         <ZoomButtons store={store} />
