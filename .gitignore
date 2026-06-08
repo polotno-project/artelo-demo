@@ -1,0 +1,18 @@
+node_modules
+dist
+dist-ssr
+.DS_Store
+*.local
+
+# env files
+.env
+.env.*
+!.env.example
+
+# editor
+.idea
+
+# tooling
+.claude/
+CLAUDE.md
+.mcp.json
