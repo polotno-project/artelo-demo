@@ -1,0 +1,11 @@
+name = "artelo-order-proxy"
+main = "src/index.js"
+compatibility_date = "2026-06-08"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "artelo-demo"
+
+[vars]
+PUBLIC_BASE_URL = "https://pub-90f01d310f5442db871a6d50fd15aaef.r2.dev"
+# ARTELO_API_KEY is a secret. Local: worker/.dev.vars. Prod: `wrangler secret put ARTELO_API_KEY`.

@@ -1,0 +1,3 @@
+# Local-dev secret for `wrangler dev`. Copy to worker/.dev.vars and fill in.
+# In production set it instead with: wrangler secret put ARTELO_API_KEY
+ARTELO_API_KEY=your-artelo-api-key

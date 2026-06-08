@@ -19,3 +19,8 @@ CLAUDE.md
 
 # superpowers specs/plans (local only)
 docs/superpowers/
+
+# cloudflare worker
+worker/node_modules
+worker/.wrangler/
+worker/.dev.vars
