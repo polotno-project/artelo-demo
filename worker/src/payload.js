@@ -35,7 +35,13 @@ export function buildArteloPayload(
         productInfo: {
           catalogProductId: 'IndividualArtPrint',
           size,
-          orientation: orientation ?? null,
+          // Artelo's create-order schema requires a Vertical|Horizontal enum here
+          // (it rejects null even though orientation is "not relevant" for square
+          // gallery products). Square images are symmetric, so default to Vertical.
+          orientation: orientation || 'Vertical',
+          // Required SKU attribute. We don't sell frames (out of scope), and
+          // 'Unframed' is Artelo's explicit no-frame value.
+          frameColor: 'Unframed',
           designs: [{ sourceImage: { url: imageUrl } }],
         },
       },
