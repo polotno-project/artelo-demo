@@ -5,7 +5,9 @@ import { getActiveSelection } from '../artelo/products';
 //   2. upload it to R2 through the Worker,
 //   3. place the Artelo test order.
 // `onStep` reports progress: 'exporting' | 'uploading' | 'ordering'.
-// Resolves to the Artelo order object; throws with a readable message on failure.
+// Resolves to { order, imageUrl, product, orientation } so the UI can render a
+// receipt (the order, the uploaded print preview, and the chosen SKU); throws
+// with a readable message on failure.
 export async function orderPrint(store, { apiBase = '/api', onStep = () => {} } = {}) {
   const { product, orientation } = getActiveSelection(store);
   if (!product) throw new Error('No Artelo product selected for this page.');
@@ -40,7 +42,8 @@ export async function orderPrint(store, { apiBase = '/api', onStep = () => {} } 
     }),
   });
   if (!orderRes.ok) throw new Error(`Order failed: ${await readError(orderRes)}`);
-  return orderRes.json();
+  const order = await orderRes.json();
+  return { order, imageUrl: url, product, orientation: product.square ? null : orientation };
 }
 
 // Best-effort extraction of a human-readable error from a failed Response.
