@@ -16,3 +16,6 @@ dist-ssr
 .claude/
 CLAUDE.md
 .mcp.json
+
+# superpowers specs/plans (local only)
+docs/superpowers/
