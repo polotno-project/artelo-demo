@@ -11,11 +11,13 @@ export async function orderPrint(store, { apiBase = '/api', onStep = () => {} } 
   if (!product) throw new Error('No Artelo product selected for this page.');
 
   onStep('exporting');
+  // The canvas is already sized at inches × 300 px (e.g. 3000×3000 for 10×10 in),
+  // so the exported PNG's pixel dimensions ARE the 300-DPI print resolution —
+  // Artelo derives DPI from pixels ÷ product size, not from embedded metadata.
+  // (Polotno 2.41.1's toBlob ignores dpi/dpiMetadata; only toDataURL embeds them.)
   const blob = await store.toBlob({
     pageId: store.activePage.id,
     mimeType: 'image/png',
-    dpi: 300,
-    dpiMetadata: 'always',
   });
 
   onStep('uploading');
