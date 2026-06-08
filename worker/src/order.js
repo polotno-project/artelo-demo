@@ -5,9 +5,15 @@ const ARTELO_ORDERS_URL = 'https://www.artelo.io/api/open/orders/create';
 // Handles POST /api/order — validates the SKU spec, builds the Artelo payload,
 // and forwards it with the secret API key. Passes Artelo's status + body back.
 export async function handleOrder(request, env) {
-  const { imageUrl, size, orientation } = await request.json();
+  let parsed;
+  try {
+    parsed = await request.json();
+  } catch {
+    return Response.json({ error: 'Invalid JSON body' }, { status: 400 });
+  }
+  const { imageUrl, size, orientation } = parsed;
 
-  if (!imageUrl || !imageUrl.startsWith(env.PUBLIC_BASE_URL)) {
+  if (!isUploadedImageUrl(imageUrl, env.PUBLIC_BASE_URL)) {
     return Response.json(
       { error: 'imageUrl must be an uploaded R2 URL' },
       { status: 400 }
@@ -34,4 +40,15 @@ export async function handleOrder(request, env) {
       'Content-Type': arteloRes.headers.get('Content-Type') || 'application/json',
     },
   });
+}
+
+// True only when imageUrl is a well-formed URL on the same origin as our R2
+// public base (an exact origin match, not a string prefix — so a lookalike host
+// such as "<base>.evil.com" can't slip through).
+function isUploadedImageUrl(imageUrl, publicBaseUrl) {
+  try {
+    return new URL(imageUrl).origin === new URL(publicBaseUrl).origin;
+  } catch {
+    return false;
+  }
 }
