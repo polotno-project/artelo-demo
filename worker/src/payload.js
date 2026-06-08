@@ -42,10 +42,10 @@ export function buildArteloPayload(
           // Required SKU attribute. We don't sell frames (out of scope), and
           // 'Unframed' is Artelo's explicit no-frame value.
           frameColor: 'Unframed',
-          // Must be present and explicitly null for gallery products like
-          // IndividualArtPrint ("There should be no paper type for this catalog
-          // product"). Omitting the field fails validation — it has to be null.
-          paperType: null,
+          // An unframed IndividualArtPrint is a paper print, so Artelo requires a
+          // real paper stock here (it rejects null/absent). Hardcoded default for
+          // this demo — 'ArchivalMatteFineArt' is a standard fine-art matte stock.
+          paperType: 'ArchivalMatteFineArt',
           designs: [{ sourceImage: { url: imageUrl } }],
         },
       },
