@@ -39,7 +39,7 @@ export const ARTELO_PRODUCTS = [
   // { id: 'x8x10', label: '8 × 10 in', w: 8, h: 10 },
 ];
 
-export const DEFAULT_PRODUCT_ID = 'x10x10';
+export const DEFAULT_PRODUCT_ID = 'x4x4';
 export const DEFAULT_ORIENTATION = ORIENTATION.VERTICAL;
 
 export const getProductById = (id) =>

@@ -18,6 +18,14 @@ import {
   DEFAULT_ORIENTATION,
 } from './artelo/products';
 
+// The canvas opens with this artwork pre-loaded. It is bundled as a same-origin
+// static asset (public/preload/…) instead of loaded from its r2.dev URL on
+// purpose: Polotno requests canvas images with crossOrigin="anonymous", but
+// r2.dev returns no Access-Control-Allow-Origin header. A cross-origin load
+// would fail to render AND taint the canvas, breaking the order-flow export
+// (store.toBlob). A same-origin asset avoids both.
+const PRELOAD_IMAGE_SRC = '/preload/MonaLisaSquare_1500x.jpg';
+
 const store = createStore({
   // Get a free key at https://polotno.com/cabinet/
   // Set VITE_POLOTNO_KEY in a .env file to override the placeholder below.
@@ -32,19 +40,36 @@ store.addPage();
 // size, even on first load.
 applyProduct(store, getProductById(DEFAULT_PRODUCT_ID), DEFAULT_ORIENTATION);
 
+// Pre-load the default artwork, filling the (square) canvas. applyProduct's
+// magic resize rescales it proportionally on any later product-size change.
+store.activePage.addElement({
+  type: 'image',
+  name: 'Default artwork',
+  src: PRELOAD_IMAGE_SRC,
+  x: 0,
+  y: 0,
+  width: store.width,
+  height: store.height,
+});
+// addElement auto-selects the new element; clear it so the canvas opens clean,
+// without transform handles on first load.
+store.selectElements([]);
+
 // Replace Polotno's free-form "Resize" section (name: 'size') with the Artelo
-// fixed-size selector. Reusing the same name keeps it in its original tab slot.
-// With no arbitrary width/height inputs — and no on-canvas page-resize handles
-// in Polotno — the artboard size is effectively locked to real products.
-const sections = DEFAULT_SECTIONS.map((section) =>
-  section.name === 'size' ? ArteloSizeSection : section
-);
+// fixed-size selector, and promote it to the FIRST tab so picking a product
+// size is the first step on load. With no arbitrary width/height inputs — and
+// no on-canvas page-resize handles in Polotno — the artboard size is
+// effectively locked to real products.
+const sections = [
+  ArteloSizeSection,
+  ...DEFAULT_SECTIONS.filter((section) => section.name !== 'size'),
+];
 
 export const Editor = () => {
   return (
     <PolotnoContainer style={{ width: '100vw', height: '100vh' }}>
       <SidePanelWrap>
-        <SidePanel store={store} sections={sections} />
+        <SidePanel store={store} sections={sections} defaultSection="size" />
       </SidePanelWrap>
       <WorkspaceWrap>
         <div
