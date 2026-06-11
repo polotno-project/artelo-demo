@@ -1,5 +1,7 @@
 # Artelo × Polotno — one-click print order demo
 
+[Artelo](https://artelo.co) is a print-on-demand API that lets you place real orders against a product catalogue. [Polotno](https://polotno.com) is an open-source JavaScript library for building canvas-based design editors.
+
 Design on a Polotno canvas locked to a real Artelo product size, then place a
 real (test-mode) Artelo print order in one click: export → upload to Cloudflare
 R2 → `POST /orders/create` (`isTestOrder: true`) → show the order status.
@@ -16,7 +18,7 @@ reaches the browser.
 ## Prerequisites
 
 - Node 20+
-- A Polotno key (free: https://polotno.com/cabinet/)
+- A Polotno key (free: https://polotno.com/login/)
 - A Cloudflare account with an R2 bucket (`artelo-demo`) that has public access
   enabled, and `wrangler login` completed
 - An Artelo API key
