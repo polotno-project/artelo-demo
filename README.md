@@ -1,6 +1,6 @@
 # Artelo × Polotno — one-click print order demo
 
-[Artelo](https://artelo.co) is a print-on-demand API that lets you place real orders against a product catalogue. [Polotno](https://polotno.com) is an open-source JavaScript library for building canvas-based design editors.
+[Artelo](https://artelo.co) is a print-on-demand API that lets you place real orders against a product catalogue. [Polotno](https://polotno.com) is a JavaScript library for building canvas-based design editors and creative automation.
 
 Design on a Polotno canvas locked to a real Artelo product size, then place a
 real (test-mode) Artelo print order in one click: export → upload to Cloudflare
