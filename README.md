@@ -78,7 +78,7 @@ run_worker_first = [ "/api/*" ]                 # only /api/* invokes the Worker
 ```
 
 Notes:
-- Add your deployed domain in the Polotno cabinet — the Polotno key is
+- Add your deployed domain in the Polotno dashboard — the Polotno key is
   domain-restricted, or the editor's API-backed panels won't load.
 - R2 / `PUBLIC_BASE_URL` are unchanged: uploads still land in `artelo-demo` and
   Artelo fetches the image from `pub-…r2.dev`.

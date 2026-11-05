@@ -27,7 +27,7 @@ import {
 const PRELOAD_IMAGE_SRC = '/preload/MonaLisaSquare_1500x.jpg';
 
 const store = createStore({
-  // Get a free key at https://polotno.com/cabinet/
+  // Get a free key at https://polotno.com/login
   // Set VITE_POLOTNO_KEY in a .env file to override the placeholder below.
   key: import.meta.env.VITE_POLOTNO_KEY || 'YOUR_API_KEY',
   // You can hide the back-link on a paid license, but keeping it
